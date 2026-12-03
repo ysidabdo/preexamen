@@ -34,7 +34,8 @@ classDiagram
     Vendedor -- "*" Venta
     Producto -- "*" Venta
     Cliente "*"-- TipoDoc
-```
-```merumento
     Producto "*" -- Proveedor
     Inventario "*" -- Producto
+```
+
+  
