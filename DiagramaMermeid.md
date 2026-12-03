@@ -22,7 +22,6 @@ classDiagram
         +int cantidad
     }
     class Proveedor{
-        +string nit
         +string nombre
     }
     class Venta{
@@ -33,6 +32,7 @@ classDiagram
     Cliente -- "*" Venta
     Vendedor -- "*" Venta
     Producto -- "*" Venta
+    Proveedor "*" -- TipoDocumento
     Cliente "*"-- TipoDocumento
     Producto "*" -- Proveedor
     Inventario "*" -- Producto
