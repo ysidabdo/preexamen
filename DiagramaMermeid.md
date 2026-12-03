@@ -33,7 +33,7 @@ classDiagram
     Cliente -- "*" Venta
     Vendedor -- "*" Venta
     Producto -- "*" Venta
-    Cliente "*"-- TipoDoc
+    Cliente "*"-- TipoDocumento
     Producto "*" -- Proveedor
     Inventario "*" -- Producto
 ```
