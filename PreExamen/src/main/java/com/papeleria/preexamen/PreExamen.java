@@ -4,6 +4,8 @@
 
 package com.papeleria.preexamen;
 
+import com.papeleria.preexamen.gui.FrameMenu;
+
 /**
  *
  * @author Yesid
@@ -11,6 +13,6 @@ package com.papeleria.preexamen;
 public class PreExamen {
 
     public static void main(String[] args) {
-        System.out.println("Hello World by Yesid Abdo!");
+            new FrameMenu().setVisible(true);
     }
 }
