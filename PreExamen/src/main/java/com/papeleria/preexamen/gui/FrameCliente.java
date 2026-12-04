@@ -49,7 +49,7 @@ public class FrameCliente extends javax.swing.JFrame {
         lstTipoDocumento = new javax.swing.JComboBox();
         btnActualizar = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel1.setText("Clientes");
@@ -65,6 +65,8 @@ public class FrameCliente extends javax.swing.JFrame {
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jLabel3.setText("Apellido:");
+
+        txtApellido.setToolTipText("");
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jLabel4.setText("Edad");
@@ -207,8 +209,9 @@ lstTipoDocumento.setSelectedIndex(-1);
     }//GEN-LAST:event_lstTipoDocumentoMouseClicked
 
     private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
-        DefaultComboBoxModel<TipoDocumento> modelo = new DefaultComboBoxModel<>();
-modelo.addAll(DataBase.listaTiposDocumento);
+   
+   DefaultComboBoxModel<TipoDocumento> modelo = new DefaultComboBoxModel<>();
+   modelo.addAll(DataBase.listaTiposDocumento);
    lstTipoDocumento.setModel(modelo); 
    
 // TODO add your handling code here:

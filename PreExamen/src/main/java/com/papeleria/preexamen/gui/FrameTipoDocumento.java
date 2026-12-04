@@ -38,7 +38,7 @@ public class FrameTipoDocumento extends javax.swing.JFrame {
         btnRegistrar = new javax.swing.JButton();
         btnLimpiar = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel1.setText("Tipo Documento");
@@ -99,6 +99,7 @@ String nombreTipoDocumento = txtNombre.getText();
 TipoDocumento tipoDocumento = new TipoDocumento(); 
 tipoDocumento.setNombre(nombreTipoDocumento);
 
+//Guarda en la BD local
 DataBase.listaTiposDocumento.add(tipoDocumento);
 
 String mensaje = "Se ha creado el docuemento " + tipoDocumento.getNombre();
