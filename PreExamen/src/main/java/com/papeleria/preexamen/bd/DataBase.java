@@ -13,6 +13,6 @@ import java.util.ArrayList;
  * @author Yesid
  */
 public class DataBase {
-  public static ArrayList<TipoDocumento> listaTiposDocumento;  
-  public static ArrayList<Cliente> listaClientes;
+  public static ArrayList<TipoDocumento> listaTiposDocumento = new ArrayList();  
+  public static ArrayList<Cliente> listaClientes = new ArrayList();
 }

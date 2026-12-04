@@ -4,8 +4,10 @@
  */
 package com.papeleria.preexamen.gui;
 
+import com.papeleria.preexamen.bd.DataBase;
 import com.papeleria.preexamen.entidades.Cliente;
 import com.papeleria.preexamen.entidades.TipoDocumento;
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JOptionPane;
 
 /**
@@ -44,7 +46,8 @@ public class FrameCliente extends javax.swing.JFrame {
         jLabel5 = new javax.swing.JLabel();
         txtDocumento = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
-        lstTipoDocumento = new javax.swing.JComboBox<>();
+        lstTipoDocumento = new javax.swing.JComboBox();
+        btnActualizar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -71,6 +74,16 @@ public class FrameCliente extends javax.swing.JFrame {
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jLabel6.setText("Documento");
+
+        lstTipoDocumento.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lstTipoDocumentoMouseClicked(evt);
+            }
+        });
+        lstTipoDocumento.addActionListener(this::lstTipoDocumentoActionPerformed);
+
+        btnActualizar.setText("Actualizar");
+        btnActualizar.addActionListener(this::btnActualizarActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -113,7 +126,9 @@ public class FrameCliente extends javax.swing.JFrame {
                                 .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(txtDocumento, javax.swing.GroupLayout.PREFERRED_SIZE, 258, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                .addContainerGap(141, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnActualizar)
+                .addContainerGap(52, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -135,7 +150,9 @@ public class FrameCliente extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(jLabel5)
-                    .addComponent(lstTipoDocumento, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(lstTipoDocumento, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnActualizar)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -180,6 +197,23 @@ lstTipoDocumento.setSelectedIndex(-1);
 
     }//GEN-LAST:event_btnLimpiarActionPerformed
 
+    private void lstTipoDocumentoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_lstTipoDocumentoActionPerformed
+
+// TODO add your handling code here:
+    }//GEN-LAST:event_lstTipoDocumentoActionPerformed
+
+    private void lstTipoDocumentoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lstTipoDocumentoMouseClicked
+       // TODO add your handling code here:
+    }//GEN-LAST:event_lstTipoDocumentoMouseClicked
+
+    private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
+        DefaultComboBoxModel<TipoDocumento> modelo = new DefaultComboBoxModel<>();
+modelo.addAll(DataBase.listaTiposDocumento);
+   lstTipoDocumento.setModel(modelo); 
+   
+// TODO add your handling code here:
+    }//GEN-LAST:event_btnActualizarActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -206,6 +240,7 @@ lstTipoDocumento.setSelectedIndex(-1);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnActualizar;
     private javax.swing.JButton btnLimpiar;
     private javax.swing.JButton btnRegistrar;
     private javax.swing.JLabel jLabel1;
@@ -214,7 +249,7 @@ lstTipoDocumento.setSelectedIndex(-1);
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
-    private javax.swing.JComboBox<String> lstTipoDocumento;
+    private javax.swing.JComboBox lstTipoDocumento;
     private javax.swing.JTextField txtApellido;
     private javax.swing.JTextField txtDocumento;
     private javax.swing.JTextField txtEdad;
