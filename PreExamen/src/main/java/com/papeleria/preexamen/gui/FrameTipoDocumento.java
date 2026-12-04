@@ -99,7 +99,6 @@ String nombreTipoDocumento = txtNombre.getText();
 TipoDocumento tipoDocumento = new TipoDocumento(); 
 tipoDocumento.setNombre(nombreTipoDocumento);
 
-        DataBase.listaClientes
 
 String mensaje = "Se ha creado el docuemento " + tipoDocumento.getNombre();
         JOptionPane.showMessageDialog(null, mensaje);
